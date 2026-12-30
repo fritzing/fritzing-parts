@@ -44,7 +44,7 @@ class FZPMissingConnectorRefsChecker(FZPChecker):
                     connector_num = connector_id.replace('connector', '').replace('pin', '').replace('pad', '')
                     connector_node = connector_nodes[connector_id]
                     for layer in required_layers:
-                        refs = self.fzp_doc.xpath(f"//connector[@id='connector{connector_num}']/views/{view_name}/p[@layer='{layer}']")
+                        refs = self.fzp_doc.xpath(f"//connector/views/{view_name}/p[@layer=$layer and @svgId=$svg_id]", layer=layer, svg_id=connector_id)
                         if not refs:
                             self.add_error(f"Connector {connector_id} is in {layer} layer in SVG but not referenced in FZP {view_name}", node=connector_node)
 
